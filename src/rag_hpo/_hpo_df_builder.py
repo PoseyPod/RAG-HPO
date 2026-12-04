@@ -14,12 +14,17 @@ class HPODataframeBuilder:
 
     def build_hpo_dataframe(self, limit: int | None = None) -> pd.DataFrame:
         """Builds the HPO dataframe."""
+
         records = []
         terms = (
             list(self._ontology.terms())[:limit]
             if limit
             else list(self._ontology.terms())
         )
+
+        for term in terms:
+            if term.obsolete:
+                continue
 
         for term in terms:
             hp_id = term.id
